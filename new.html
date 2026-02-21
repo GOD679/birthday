@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Rajveer!</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti library for the surprise effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom animation for a gentle float effect */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-element {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center p-4 overflow-hidden">
+
+    <!-- Card Container -->
+    <div class="bg-white/90 backdrop-blur-md shadow-2xl rounded-3xl p-8 sm:p-12 max-w-lg w-full text-center relative border border-white/20">
+        
+        <!-- Introductory View -->
+        <div id="intro" class="transition-all duration-500">
+            <div class="text-5xl mb-6 floating-element">🎁</div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-8 leading-tight">
+                🎉 Tap for a <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Birthday Surprise</span> 🎉
+            </h1>
+            <button onclick="showWish()" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full hover:scale-105 hover:shadow-[0_0_20px_rgba(236,72,153,0.5)] focus:outline-none focus:ring-4 focus:ring-purple-300 text-xl">
+                Tap Here 💖
+                <span class="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-20 transition-opacity"></span>
+            </button>
+        </div>
+
+        <!-- Hidden Wish View -->
+        <div id="wish" class="hidden opacity-0 transition-opacity duration-1000 transform translate-y-4">
+            <div class="text-4xl mb-4 tracking-widest">🎈🎉🎂</div>
+            
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600 mb-6 pb-2">
+                Happy Birthday <br> Rajveer, chanda!
+            </h2>
+            
+            <div class="space-y-4 text-gray-700 text-lg sm:text-xl leading-relaxed">
+                <p>
+                    I know you are already doing well in your life and I hope you always be happy.
+                </p>
+                <p>
+                    God bless you with lots of happiness and prosperity. <br>
+                    <span class="font-semibold text-purple-600">May you always stay healthy. 💜</span>
+                </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-purple-100">
+                <p class="text-gray-800 font-semibold text-lg">
+                    Enjoy your day! Once again Happy Birthday to you 🎆🎊 <br>
+                    Keep smiling like you smile now. 😊
+                </p>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        function showWish() {
+            // Hide the intro section completely
+            const intro = document.getElementById('intro');
+            intro.style.display = 'none';
+
+            // Prepare and reveal the wish section
+            const wish = document.getElementById('wish');
+            wish.classList.remove('hidden');
+            
+            // A slight delay ensures the CSS transition triggers smoothly after display:block is applied
+            setTimeout(() => {
+                wish.classList.remove('opacity-0', 'translate-y-4');
+                wish.classList.add('opacity-100', 'translate-y-0');
+            }, 50);
+
+            // Trigger the Confetti Explosion!
+            triggerConfetti();
+        }
+
+        function triggerConfetti() {
+            var duration = 3000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                // Launch confetti from left edge
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#a864fd', '#29cdff', '#78ff44', '#ff718d', '#fdff6a']
+                });
+                // Launch confetti from right edge
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#a864fd', '#29cdff', '#78ff44', '#ff718d', '#fdff6a']
+                });
+
+                // Keep launching until duration ends
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+            
+            // Fire a burst in the middle just for fun
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                zIndex: 100
+            });
+        }
+    </script>
+</body>
+</html>
